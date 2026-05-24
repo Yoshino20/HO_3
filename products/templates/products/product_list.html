@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+            background: #f4f7fb;
+        }
+
+        .page {
+            width: min(900px, 92%);
+            margin: 0 auto;
+            padding: 48px 0;
+        }
+
+        .header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        h1 {
+            margin: 0;
+            color: #111827;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            margin: 8px 0 0;
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            padding: 20px;
+            border: 1px solid #dbe3ef;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 10px 24px rgba(31, 41, 55, 0.08);
+        }
+
+        .product-name {
+            margin: 0 0 10px;
+            color: #111827;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            margin: 0;
+            color: #2563eb;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 20px;
+            border: 1px dashed #9ca3af;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="header">
+            <h1>Product List</h1>
+            <p class="subtitle">Products loaded dynamically from the database</p>
+        </div>
+
+        <section class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <p class="product-name">{{ product.name }}</p>
+                    <p class="product-price">&#8369;{{ product.formatted_price }}</p>
+                </article>
+            {% empty %}
+                <p class="empty">No products available.</p>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
